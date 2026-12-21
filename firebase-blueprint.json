@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public official identity and contact information for GK Language Academy.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "motto": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "founder": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "establishedYear": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "primaryLanguage": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "googleMapsUrl": { "type": "string", "maxLength": 400 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "telegramHandle": { "type": "string", "maxLength": 80 },
+        "telegramUrl": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "homepageIntro": { "type": "string", "maxLength": 600 },
+        "aboutIntro": { "type": "string", "maxLength": 1200 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "motto", "founder", "establishedYear", "location", "primaryLanguage"]
+    },
+    "VisionMission": {
+      "title": "VisionMission",
+      "description": "Official vision, mission, objectives, and core values.",
+      "type": "object",
+      "properties": {
+        "vision": { "type": "string", "maxLength": 2000 },
+        "mission": { "type": "string", "maxLength": 2000 },
+        "objectives": { "type": "array", "description": "Up to 20 official objectives." },
+        "coreValues": { "type": "array", "description": "Up to 20 core values." },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["vision", "mission", "objectives", "coreValues", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "English learning level offered by the academy.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "levelKey": { "type": "string", "enum": ["beginner", "intermediate", "lower-senior", "upper-senior"] },
+        "shortDescription": { "type": "string", "maxLength": 600 },
+        "targetLearners": { "type": "string", "maxLength": 400 },
+        "curriculum": { "type": "string", "maxLength": 2000 },
+        "duration": { "type": "string", "maxLength": 160 },
+        "schedule": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "status": { "type": "string", "enum": ["published", "closed", "archived"] },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "levelKey", "shortDescription", "status", "order"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Confirmed public leadership or authorized staff profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "position": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "role": { "type": "string", "maxLength": 160 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "isFounder": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "position", "role", "order"]
+    },
+    "Milestone": {
+      "title": "Milestone",
+      "description": "Verified academy historical milestone or graduation ceremony.",
+      "type": "object",
+      "properties": {
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "highlight": { "type": "string", "maxLength": 120 },
+        "order": { "type": "number" }
+      },
+      "required": ["dateLabel", "title", "description", "order"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Academy announcement, notice, or homepage banner item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "maxLength": 6000 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "isPinned": { "type": "boolean" },
+        "isImportant": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "posterUrl": { "type": "string", "maxLength": 500000 }
+      },
+      "required": ["title", "category", "summary", "body", "publishedAt", "isPinned", "isImportant", "status"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Academy calendar event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 60 },
+        "venue": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "cancelled", "archived"] }
+      },
+      "required": ["title", "date", "status"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Approved photo or video item in the academy gallery.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["photo", "video"] },
+        "album": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "altText": { "type": "string", "maxLength": 300 },
+        "url": { "type": "string", "maxLength": 500000 },
+        "permissionConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["type", "album", "title", "altText", "url", "permissionConfirmed", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Student testimonial; only approved entries appear publicly.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "context": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["authorName", "quote", "status", "createdAt"]
+    },
+    "Faq": {
+      "title": "Faq",
+      "description": "Frequently asked question entry.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 80 },
+        "question": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 4, "maxLength": 2000 },
+        "order": { "type": "number" }
+      },
+      "required": ["category", "question", "answer", "order"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private inquiry submitted by a public visitor (admin-only reads).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "isRead": { "type": "boolean" },
+        "isArchived": { "type": "boolean" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt", "isRead", "isArchived"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Authorized staff RBAC permission record keyed by normalized email.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "permissions": { "type": "array", "description": "Up to 15 AdminPermission strings." },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["name", "email", "role", "permissions", "active", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 80 },
+        "module": { "type": "string", "maxLength": 60 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["actorName", "action", "module", "detail", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/public_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public academy profile and contact settings document (id: site)."
+    },
+    "/vision_mission/{docId}": {
+      "schema": { "$ref": "#/entities/VisionMission" },
+      "description": "Public vision, mission, objectives, and values document (id: current)."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Four official English levels and any added courses."
+    },
+    "/team/{memberId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Public leadership and approved staff profiles."
+    },
+    "/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/Milestone" },
+      "description": "Verified academy history and graduation milestones."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Academy announcements; only published docs are publicly readable."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Academy calendar events; archived docs restricted to authorized staff."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Approved photo and video items with permissionConfirmed true."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Student testimonials; only approved entries are publicly readable."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/Faq" },
+      "description": "Public categorized FAQs."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact submissions (write-only public, read/manage admin)."
+    },
+    "/staff_users/{staffKey}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Role and module permissions for authorized Google accounts."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit log for owner review."
+    }
+  }
+}

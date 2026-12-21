@@ -1,0 +1,6 @@
+{
+  "name": "GK Language Academy",
+  "description": "Official website for GK Language Academy in Oborra, Bale, Oromia, Ethiopia. Your Bridge to the World.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

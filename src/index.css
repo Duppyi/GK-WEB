@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Brand colors extracted directly from GK Language Academy official logo */
+  --color-logo-black: #000000;
+  --color-navy-950: #020c18;
+  --color-navy-900: #071a2e;
+  --color-navy-800: #0d2744;
+  --color-navy-700: #163a61;
+  --color-gold-500: #bc8808;
+  --color-gold-400: #d4a017;
+  --color-gold-300: #e7be4d;
+  --color-gold-700: #8a6204;
+
+  /* Institutional neutral surfaces */
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eaeef2;
+  --color-ink: #0c1b2a;
+  --color-ink-muted: #425263;
+  --color-ink-quiet: #5d6e80;
+  --color-line: #d6dde5;
+  --color-line-strong: #bcc7d4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
