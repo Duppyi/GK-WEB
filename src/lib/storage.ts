@@ -14,7 +14,8 @@ export function loadAcademyData(): AcademyStoreData {
     const mergedSettings = { ...defaults.settings, ...(parsed.settings ?? {}) };
     if (
       !mergedSettings.logoUrl ||
-      mergedSettings.logoUrl.includes('image_d3e3616a.png')
+      mergedSettings.logoUrl.includes('image_d3e3616a.png') ||
+      mergedSettings.logoUrl.startsWith('/assets/aistudio/')
     ) {
       mergedSettings.logoUrl = defaults.settings.logoUrl;
     }
@@ -86,7 +87,11 @@ export function createId(prefix: string): string {
 export function isSafeUrl(url: string): boolean {
   if (!url) return false;
   const trimmed = url.trim();
-  if (trimmed.startsWith('/') || trimmed.startsWith('data:image/')) {
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('data:image/')
+  ) {
     return true;
   }
   try {

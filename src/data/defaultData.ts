@@ -1,6 +1,6 @@
 import type { AcademyStoreData, AdminPermission } from '../types/academy';
 
-export const OFFICIAL_LOGO_PATH = '/assets/aistudio/file_000000008e3c8206ad9390ac22b9b265_bad7616e.jpg';
+export const OFFICIAL_LOGO_PATH = `${import.meta.env.BASE_URL}assets/aistudio/file_000000008e3c8206ad9390ac22b9b265_bad7616e.jpg`;
 
 export const ALL_ADMIN_PERMISSIONS: { id: AdminPermission; label: string }[] = [
   { id: 'settings', label: 'Academy Settings' },

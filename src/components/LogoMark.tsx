@@ -26,7 +26,11 @@ export function LogoMark({
   className = '',
 }: LogoMarkProps) {
   const resolvedSrc =
-    !src || src.includes('image_d3e3616a.png') ? OFFICIAL_LOGO_PATH : src;
+    !src ||
+    src.includes('image_d3e3616a.png') ||
+    src.startsWith('/assets/aistudio/')
+      ? OFFICIAL_LOGO_PATH
+      : src;
 
   return (
     <div
