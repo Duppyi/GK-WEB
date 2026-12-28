@@ -50,17 +50,17 @@ const VALID_PAGES: PageId[] = [
 ];
 
 const PAGE_TITLES: Record<PageId, string> = {
-  home: 'GK Language Academy — Your Bridge to the World',
-  about: 'About Us — GK Language Academy',
-  vision: 'Vision and Mission — GK Language Academy',
-  courses: 'Courses — GK Language Academy',
-  team: 'Our Team — GK Language Academy',
-  history: 'Achievements and History — GK Language Academy',
-  events: 'Events and Announcements — GK Language Academy',
-  gallery: 'Photo and Video Gallery — GK Language Academy',
-  testimonials: 'Student Testimonials — GK Language Academy',
-  faq: 'Frequently Asked Questions — GK Language Academy',
-  contact: 'Contact and Location — GK Language Academy',
+  home: 'GK Language Academy | English Academy in Oborra, Bale, Ethiopia',
+  about: 'About Us — GK Language Academy, Oborra, Bale',
+  vision: 'Vision and Mission — GK Language Academy, Oborra, Bale',
+  courses: 'English Courses — GK Language Academy, Oborra, Bale',
+  team: 'Our Team — GK Language Academy, Oborra, Bale',
+  history: 'Achievements and History — GK Language Academy, Oborra, Bale',
+  events: 'Events and Announcements — GK Language Academy, Oborra, Bale',
+  gallery: 'Photo and Video Gallery — GK Language Academy, Oborra, Bale',
+  testimonials: 'Student Testimonials — GK Language Academy, Oborra, Bale',
+  faq: 'Frequently Asked Questions — GK Language Academy, Oborra, Bale',
+  contact: 'Contact and Location — GK Language Academy, Oborra, Bale, Ethiopia',
   admin: 'Admin Portal — GK Language Academy',
 };
 
